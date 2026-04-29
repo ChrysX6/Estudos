@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trilha para Estágio em Banco de Dados</title>
+  <style>
+    :root {
+      --font-sans: system-ui, -apple-system, sans-serif;
+      --color-text-primary: #1f2937;
+      --color-text-secondary: #6b7280;
+      --color-text-tertiary: #9ca3af;
+      --color-text-info: #0369a1;
+      --color-text-success: #166534;
+      --color-text-warning: #92400e;
+      --color-text-danger: #dc2626;
+      --color-background-primary: #ffffff;
+      --color-background-secondary: #f9fafb;
+      --color-background-info: #e0f2fe;
+      --color-background-success: #dcfce7;
+      --color-background-warning: #fef3c7;
+      --color-background-danger: #fee2e2;
+      --border-radius-md: 8px;
+      --border-radius-lg: 12px;
+      --transition-speed: 0.3s;
+    }
+
+    [data-theme="dark"] {
+      --color-text-primary: #f9fafb;
+      --color-text-secondary: #d1d5db;
+      --color-text-tertiary: #9ca3af;
+      --color-text-info: #7dd3fc;
+      --color-text-success: #86efac;
+      --color-text-warning: #fde68a;
+      --color-text-danger: #fca5a5;
+      --color-background-primary: #111827;
+      --color-background-secondary: #1f2937;
+      --color-background-info: #1e3a5f;
+      --color-background-success: #14532d;
+      --color-background-warning: #713f12;
+      --color-background-danger: #7f1d1d;
+      --color-border-secondary: #374151;
+      --color-border-tertiary: #1f2937;
+    }
+
+    [data-theme="santander"] {
+      --color-text-primary: #ffffff;
+      --color-text-secondary: #e5e7eb;
+      --color-text-tertiary: #9ca3af;
+      --color-text-info: #93c5fd;
+      --color-text-success: #86efac;
+      --color-text-warning: #fde68a;
+      --color-text-danger: #fca5a5;
+      --color-background-primary: #ec0000;
+      --color-background-secondary: #cc0000;
+      --color-background-info: #1e3a5f;
+      --color-background-success: #14532d;
+      --color-background-warning: #713f12;
+      --color-background-danger: #7f1d1d;
+      --color-border-secondary: #ff3333;
+      --color-border-tertiary: #cc0000;
+    }
+
+    [data-theme="terminal"] {
+      --color-text-primary: #00ff00;
+      --color-text-secondary: #00cc00;
+      --color-text-tertiary: #009900;
+      --color-text-info: #00ffff;
+      --color-text-success: #00ff00;
+      --color-text-warning: #ffff00;
+      --color-text-danger: #ff0000;
+      --color-background-primary: #000000;
+      --color-background-secondary: #0a0a0a;
+      --color-background-info: #001a1a;
+      --color-background-success: #001a00;
+      --color-background-warning: #1a1a00;
+      --color-background-danger: #1a0000;
+      --color-border-secondary: #00ff00;
+      --color-border-tertiary: #003300;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { 
+      font-family: var(--font-sans, system-ui); 
+      color: var(--color-text-primary); 
+      background: var(--color-background-primary);
+      transition: all var(--transition-speed);
+    }
+
+    .app { max-width: 800px; margin: 0 auto; padding: 1rem; }
+
+    .hero { text-align: center; padding: 1.5rem 0 1rem; }
+    .hero-badge { display: inline-block; background: var(--color-background-info); color: var(--color-text-info); font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; margin-bottom: 10px; letter-spacing: 0.5px; }
+    .hero h1 { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px; }
+    .hero p { font-size: 14px; color: var(--color-text-secondary); line-height: 1.5; }
+
+    .theme-selector {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .theme-btn {
+      padding: 6px 12px;
+      border: 0.5px solid var(--color-border-secondary);
+      background: var(--color-background-secondary);
+      color: var(--color-text-secondary);
+      border-radius: var(--border-radius-md);
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.2s;
+    }
+    .theme-btn.active {
+      background: var(--color-background-info);
+      color: var(--color-text-info);
+      border-color: transparent;
+    }
+
+    .progress-bar-wrap { background: var(--color-background-secondary); border-radius: 20px; height: 10px; margin: 1rem 0 0.5rem; overflow: hidden; border: 0.5px solid var(--color-border-tertiary); }
+    .progress-bar-fill { height: 100%; background: #1D9E75; border-radius: 20px; transition: width 0.5s ease; }
+    .progress-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--color-text-secondary); margin-bottom: 1.5rem; }
+
+    .streak-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+      padding: 10px;
+      background: var(--color-background-secondary);
+      border-radius: var(--border-radius-md);
+      margin-bottom: 1rem;
+    }
+    .streak-fire { font-size: 24px; }
+    .streak-text { font-size: 14px; color: var(--color-text-primary); font-weight: 500; }
+
+    .tabs { display: flex; gap: 6px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+    .tab-btn { flex: 1; min-width: 70px; padding: 8px 8px; border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); border-radius: var(--border-radius-md); font-size: 12px; cursor: pointer; color: var(--color-text-secondary); transition: all 0.15s; font-family: inherit; }
+    .tab-btn:hover { background: var(--color-background-secondary); color: var(--color-text-primary); }
+    .tab-btn.active { background: var(--color-background-info); color: var(--color-text-info); border-color: transparent; font-weight: 500; }
+
+    .section-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); margin-bottom: 1rem; overflow: hidden; }
+    .section-header { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1rem; cursor: pointer; user-select: none; gap: 8px; }
+    .section-header:hover { background: var(--color-background-secondary); }
+    .section-title { display: flex; align-items: center; gap: 8px; }
+    .section-icon { font-size: 16px; }
+    .section-name { font-size: 15px; font-weight: 500; }
+    .section-meta { font-size: 12px; color: var(--color-text-secondary); }
+    .section-progress-mini { width: 60px; height: 5px; background: var(--color-background-secondary); border-radius: 10px; overflow: hidden; }
+    .section-progress-mini-fill { height: 100%; background: #1D9E75; border-radius: 10px; }
+    .chevron { font-size: 14px; color: var(--color-text-tertiary); transition: transform 0.2s; }
+    .chevron.open { transform: rotate(90deg); }
+
+    .section-body { padding: 0 1rem 1rem; display: none; }
+    .section-body.open { display: block; }
+
+    .lesson-item { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+    .lesson-item:last-child { border-bottom: none; }
+    .lesson-check { margin-top: 2px; flex-shrink: 0; width: 18px; height: 18px; accent-color: #1D9E75; cursor: pointer; }
+    .lesson-info { flex: 1; }
+    .lesson-title { font-size: 14px; color: var(--color-text-primary); transition: color 0.15s; }
+    .lesson-title.done { text-decoration: line-through; color: var(--color-text-tertiary); }
+    .lesson-tags { display: flex; gap: 5px; margin-top: 4px; flex-wrap: wrap; }
+    .tag { font-size: 11px; padding: 2px 7px; border-radius: 10px; }
+    .tag-teoria { background: var(--color-background-info); color: var(--color-text-info); }
+    .tag-pratica { background: var(--color-background-success); color: var(--color-text-success); }
+    .tag-exercicio { background: var(--color-background-warning); color: var(--color-text-warning); }
+    .tag-projeto { background: #EEEDFE; color: #534AB7; }
+    .tag-dificil { background: var(--color-background-danger); color: var(--color-text-danger); }
+    .tag-facil { background: var(--color-background-success); color: var(--color-text-success); }
+    .lesson-mins { font-size: 11px; color: var(--color-text-tertiary); margin-left: auto; flex-shrink: 0; padding-top: 2px; }
+    .note-btn { margin-left: 8px; font-size: 12px; background: none; border: none; cursor: pointer; color: var(--color-text-tertiary); }
+    .note-btn:hover { color: var(--color-text-info); }
+
+    .tip-box { background: var(--color-background-secondary); border-left: 3px solid #1D9E75; border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; padding: 10px 12px; margin-bottom: 14px; font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.25rem; }
+    .stat-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px; text-align: center; }
+    .stat-num { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+    .stat-label { font-size: 11px; color: var(--color-text-secondary); margin-top: 3px; }
+
+    .graph-container {
+      background: var(--color-background-secondary);
+      border-radius: var(--border-radius-lg);
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .graph-title { font-size: 14px; font-weight: 500; margin-bottom: 10px; color: var(--color-text-primary); }
+
+    .quiz-container {
+      background: var(--color-background-secondary);
+      border-radius: var(--border-radius-lg);
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .quiz-question { font-size: 14px; color: var(--color-text-primary); margin-bottom: 10px; }
+    .quiz-option {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      background: var(--color-background-primary);
+      border: 0.5px solid var(--color-border-secondary);
+      border-radius: var(--border-radius-md);
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--color-text-primary);
+      text-align: left;
+      transition: all 0.2s;
+    }
+    .quiz-option:hover { background: var(--color-background-info); }
+    .quiz-option.correct { background: var(--color-background-success); color: var(--color-text-success); }
+    .quiz-option.wrong { background: var(--color-background-danger); color: var(--color-text-danger); }
+    .quiz-feedback { margin-top: 10px; padding: 10px; border-radius: var(--border-radius-md); font-size: 13px; display: none; }
+
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+    .achievement-card {
+      background: var(--color-background-secondary);
+      border-radius: var(--border-radius-md);
+      padding: 15px;
+      text-align: center;
+      opacity: 0.3;
+      transition: all 0.3s;
+    }
+    .achievement-card.unlocked {
+      opacity: 1;
+      border: 1px solid #1D9E75;
+      background: var(--color-background-success);
+    }
+    .achievement-icon { font-size: 32px; margin-bottom: 5px; }
+    .achievement-name { font-size: 12px; color: var(--color-text-primary); font-weight: 500; }
+    .achievement-desc { font-size: 10px; color: var(--color-text-secondary); margin-top: 3px; }
+
+    .simulado-container {
+      background: var(--color-background-secondary);
+      border-radius: var(--border-radius-lg);
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .simulado-timer {
+      font-size: 32px;
+      font-weight: bold;
+      text-align: center;
+      color: var(--color-text-primary);
+      margin: 10px 0;
+    }
+    .simulado-task {
+      background: var(--color-background-primary);
+      border-radius: var(--border-radius-md);
+      padding: 15px;
+      margin: 10px 0;
+    }
+    .simulado-code {
+      background: #1a1a1a;
+      color: #00ff00;
+      padding: 10px;
+      border-radius: var(--border-radius-md);
+      font-family: monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+    }
+
+    .coach-container {
+      background: var(--color-background-secondary);
+      border-radius: var(--border-radius-lg);
+      padding: 1.5rem;
+    }
+    .coach-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .coach-icon { font-size: 40px; }
+    .coach-title { font-size: 20px; color: var(--color-text-primary); }
+    .coach-subtitle { font-size: 13px; color: var(--color-text-secondary); }
+    .coach-card {
+      background: var(--color-background-primary);
+      border-radius: var(--border-radius-md);
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+    .coach-card-title { font-size: 14px; color: var(--color-text-primary); margin-bottom: 10px; }
+    .coach-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      font-size: 13px;
+    }
+    .coach-stat-label { color: var(--color-text-secondary); }
+    .coach-stat-value { color: var(--color-text-primary); font-weight: 500; }
+
+    .btn-primary {
+      background: #1D9E75;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: var(--border-radius-md);
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .btn-primary:hover { background: #168a60; }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .modal.show { display: flex; }
+    .modal-content {
+      background: var(--color-background-primary);
+      padding: 2rem;
+      border-radius: var(--border-radius-lg);
+      max-width: 500px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    
+    .save-status { font-size: 12px; color: var(--color-text-tertiary); text-align: center; margin-top: 0.5rem; height: 16px; }
+    .section-hidden { display: none; }
+    .confetti { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 999; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="hero">
+    <div class="hero-badge">Trilha para Estágio em Banco</div>
+    <h1>Python + Banco de Dados</h1>
+    <p>Comece devagar, evolua no seu ritmo. Cada tarefa concluída te aproxima do Santander.</p>
+    
+    <div class="theme-selector">
+      <button class="theme-btn active" onclick="changeTheme('light')">☀️ Claro</button>
+      <button class="theme-btn" onclick="changeTheme('dark')">🌙 Escuro</button>
+      <button class="theme-btn" onclick="changeTheme('santander')">🔴 Santander</button>
+      <button class="theme-btn" onclick="changeTheme('terminal')">💻 Terminal</button>
+    </div>
+  </div>
+
+  <div class="streak-bar" id="streak-bar">
+    <span class="streak-fire">🔥</span>
+    <span class="streak-text" id="streak-text">Streak: 0 dias</span>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num" id="stat-done">0</div><div class="stat-label">concluídas</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-total">0</div><div class="stat-label">total de tarefas</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-pct">0%</div><div class="stat-label">progresso</div></div>
+  </div>
+
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="main-bar" style="width:0%"></div></div>
+  <div class="progress-labels"><span id="prog-label">Você está começando — isso já é coragem!</span><span id="prog-right"></span></div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('python')">🐍 Python</button>
+    <button class="tab-btn" onclick="switchTab('sql')">🗄️ SQL</button>
+    <button class="tab-btn" onclick="switchTab('projetos')">🚀 Projetos</button>
+    <button class="tab-btn" onclick="switchTab('quiz')">🎯 Quiz</button>
+    <button class="tab-btn" onclick="switchTab('graph')">📊 Gráfico</button>
+    <button class="tab-btn" onclick="switchTab('achievements')">🏆 Conquistas</button>
+    <button class="tab-btn" onclick="switchTab('simulado')">⚡ Simulado</button>
+    <button class="tab-btn" onclick="switchTab('coach')">🧠 Coach</button>
+    <button class="tab-btn" onclick="switchTab('config')">⚙️ Config</button>
+  </div>
+
+  <div id="tab-python"></div>
+  <div id="tab-sql" class="section-hidden"></div>
+  <div id="tab-projetos" class="section-hidden"></div>
+  <div id="tab-quiz" class="section-hidden"></div>
+  <div id="tab-graph" class="section-hidden"></div>
+  <div id="tab-achievements" class="section-hidden"></div>
+  <div id="tab-simulado" class="section-hidden"></div>
+  <div id="tab-coach" class="section-hidden"></div>
+  <div id="tab-config" class="section-hidden"></div>
+
+  <div class="save-status" id="save-status"></div>
+</div>
+
+<canvas class="confetti" id="confetti-canvas" width="600" height="400"></canvas>
+
+<div class="modal" id="achievement-modal">
+  <div class="modal-content">
+    <h2>🏆 Nova Conquista!</h2>
+    <div id="achievement-message"></div>
+    <button class="btn-primary" onclick="closeModal()" style="margin-top: 15px;">Continuar</button>
+  </div>
+</div>
+
+<script>
+// ⚠️ URL DO SEU WEB APP DO GOOGLE APPS SCRIPT
+const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzCgv238fxDZJOaGB80CHY-NItDUdYbUb7EupQxr9bF-VLVdyBxA7mg1k9OTejYI4t-/exec';
+
+const CURRICULUM = {
+  python: [
+    {
+      id: "py1", name: "Primeiros passos", icon: "🐍",
+      tip: "Só 15 minutos por dia já fazem diferença. Abra o Python no computador ou use o Google Colab (gratuito, sem instalar nada).",
+      lessons: [
+        { id: "py1a", title: "O que é Python e por que bancos usam", tags: ["teoria"], mins: 10 },
+        { id: "py1b", title: "Instalar Python / usar Google Colab", tags: ["pratica", "facil"], mins: 15 },
+        { id: "py1c", title: "print(), variáveis e tipos (int, str, float)", tags: ["pratica", "facil"], mins: 20 },
+        { id: "py1d", title: "Exercício: calcular salário com desconto INSS", tags: ["exercicio"], mins: 15 },
+      ]
+    },
+    {
+      id: "py2", name: "Lógica de programação", icon: "🔀",
+      tip: "if/else e for loop são as bases de 80% do código Python. Não avance sem entender estes.",
+      lessons: [
+        { id: "py2a", title: "if, elif, else — condicionais", tags: ["pratica"], mins: 20 },
+        { id: "py2b", title: "for loop e while loop", tags: ["pratica"], mins: 25 },
+        { id: "py2c", title: "Listas e como percorrê-las", tags: ["pratica"], mins: 20 },
+        { id: "py2d", title: "Exercício: classificar clientes por saldo", tags: ["exercicio"], mins: 20 },
+        { id: "py2e", title: "Dicionários (como uma tabela de dados)", tags: ["pratica"], mins: 20 },
+      ]
+    },
+    {
+      id: "py3", name: "Funções e organização", icon: "📦",
+      tip: "Funções evitam repetição. No banco você vai criar funções que calculam taxas, juros etc.",
+      lessons: [
+        { id: "py3a", title: "Criar funções com def", tags: ["pratica"], mins: 20 },
+        { id: "py3b", title: "Parâmetros e return", tags: ["pratica"], mins: 15 },
+        { id: "py3c", title: "Exercício: função de cálculo de juros compostos", tags: ["exercicio"], mins: 25 },
+      ]
+    },
+    {
+      id: "py4", name: "Manipulando dados com Pandas", icon: "📊",
+      tip: "Pandas é a biblioteca mais usada em bancos para analisar dados. É como um Excel dentro do Python.",
+      lessons: [
+        { id: "py4a", title: "Instalar e importar Pandas", tags: ["pratica", "facil"], mins: 10 },
+        { id: "py4b", title: "Criar e ler um DataFrame", tags: ["pratica"], mins: 25 },
+        { id: "py4c", title: "Filtrar e ordenar dados", tags: ["pratica"], mins: 25 },
+        { id: "py4d", title: "Ler um arquivo CSV com dados bancários", tags: ["pratica", "dificil"], mins: 30 },
+        { id: "py4e", title: "Exercício: resumo de transações por tipo", tags: ["exercicio", "dificil"], mins: 35 },
+      ]
+    },
+    {
+      id: "py5", name: "Python + Banco de Dados", icon: "🔗",
+      tip: "Aqui você une tudo: Python consultando um banco de dados. É exatamente o que um estagiário faz no Santander.",
+      lessons: [
+        { id: "py5a", title: "Conectar Python ao SQLite (gratuito)", tags: ["pratica"], mins: 25 },
+        { id: "py5b", title: "Executar queries SQL dentro do Python", tags: ["pratica", "dificil"], mins: 30 },
+        { id: "py5c", title: "Transformar resultado de SQL em DataFrame", tags: ["pratica", "dificil"], mins: 25 },
+        { id: "py5d", title: "Exercício final: relatório de clientes inadimplentes", tags: ["exercicio", "projeto", "dificil"], mins: 45 },
+      ]
+    }
+  ],
+  sql: [
+    {
+      id: "sql1", name: "O que é banco de dados", icon: "🗄️",
+      tip: "SQL é a linguagem que todo mundo no banco usa, do estagiário ao analista sênior. Vale muito a pena aprender cedo.",
+      lessons: [
+        { id: "sql1a", title: "O que é banco de dados relacional", tags: ["teoria", "facil"], mins: 10 },
+        { id: "sql1b", title: "Tabelas, linhas e colunas — a base de tudo", tags: ["teoria", "facil"], mins: 10 },
+        { id: "sql1c", title: "Instalar DB Browser for SQLite (gratuito)", tags: ["pratica", "facil"], mins: 15 },
+      ]
+    },
+    {
+      id: "sql2", name: "Consultas básicas", icon: "🔍",
+      tip: "SELECT é o comando mais usado no dia a dia. Domine ele antes de qualquer coisa.",
+      lessons: [
+        { id: "sql2a", title: "SELECT * FROM tabela", tags: ["pratica", "facil"], mins: 15 },
+        { id: "sql2b", title: "Filtrar com WHERE", tags: ["pratica"], mins: 20 },
+        { id: "sql2c", title: "Ordenar com ORDER BY", tags: ["pratica"], mins: 15 },
+        { id: "sql2d", title: "Exercício: consultar clientes com saldo > 1000", tags: ["exercicio"], mins: 20 },
+      ]
+    },
+    {
+      id: "sql3", name: "Funções e agrupamentos", icon: "🔢",
+      tip: "GROUP BY é muito cobrado em processos seletivos de bancos. Pratique bastante.",
+      lessons: [
+        { id: "sql3a", title: "COUNT, SUM, AVG, MAX, MIN", tags: ["pratica"], mins: 20 },
+        { id: "sql3b", title: "GROUP BY — agrupar dados", tags: ["pratica", "dificil"], mins: 25 },
+        { id: "sql3c", title: "HAVING — filtrar grupos", tags: ["pratica", "dificil"], mins: 20 },
+        { id: "sql3d", title: "Exercício: total de transações por agência", tags: ["exercicio", "dificil"], mins: 30 },
+      ]
+    },
+    {
+      id: "sql4", name: "JOINs — unir tabelas", icon: "🔗",
+      tip: "JOIN é o coração do SQL. No banco, quase toda consulta une cliente + conta + transação.",
+      lessons: [
+        { id: "sql4a", title: "Entender chaves primárias e estrangeiras", tags: ["teoria"], mins: 15 },
+        { id: "sql4b", title: "INNER JOIN — dados que existem nos dois lados", tags: ["pratica"], mins: 25 },
+        { id: "sql4c", title: "LEFT JOIN — manter todos da tabela da esquerda", tags: ["pratica", "dificil"], mins: 25 },
+        { id: "sql4d", title: "Exercício: clientes e seus últimos saques", tags: ["exercicio", "dificil"], mins: 35 },
+      ]
+    },
+    {
+      id: "sql5", name: "SQL no contexto bancário", icon: "🏦",
+      tip: "Aqui você pratica com situações reais de banco. Isso impressiona em entrevistas!",
+      lessons: [
+        { id: "sql5a", title: "Modelar tabela de contas e clientes", tags: ["pratica"], mins: 25 },
+        { id: "sql5b", title: "INSERT, UPDATE, DELETE com segurança", tags: ["pratica"], mins: 25 },
+        { id: "sql5c", title: "Relatório de inadimplência com SQL puro", tags: ["exercicio", "dificil", "projeto"], mins: 40 },
+      ]
+    }
+  ],
+  projetos: [
+    {
+      id: "proj1", name: "Projetos integradores", icon: "🚀",
+      tip: "Coloque estes projetos no currículo ou LinkedIn. São diferenciais para o processo seletivo do Santander.",
+      lessons: [
+        { id: "prj1", title: "Projeto 1: Analisador de extrato bancário em CSV", tags: ["projeto", "pratica"], mins: 60 },
+        { id: "prj2", title: "Projeto 2: Banco de dados de clientes fictícios no SQLite", tags: ["projeto", "pratica"], mins: 60 },
+        { id: "prj3", title: "Projeto 3: Script Python que gera relatório de inadimplência", tags: ["projeto", "dificil"], mins: 90 },
+        { id: "prj4", title: "Montar portfólio básico no GitHub", tags: ["projeto"], mins: 45 },
+      ]
+    }
+  ]
+};
+
+// Quiz de perguntas de entrevista
+const QUIZ_QUESTIONS = [
+  {
+    question: "Qual a diferença entre LEFT JOIN e INNER JOIN?",
+    options: [
+      "LEFT JOIN retorna todas as linhas da tabela esquerda, INNER JOIN retorna apenas correspondências",
+      "São exatamente iguais",
+      "LEFT JOIN é mais rápido que INNER JOIN",
+      "INNER JOIN retorna mais registros que LEFT JOIN"
+    ],
+    correct: 0,
+    explanation: "LEFT JOIN retorna todos os registros da tabela à esquerda e os correspondentes da direita (NULL onde não há match). INNER JOIN retorna apenas os registros que têm correspondência em ambas as tabelas."
+  },
+  {
+    question: "Como identificar clientes duplicados em uma tabela?",
+    options: [
+      "SELECT cliente, COUNT(*) FROM tabela GROUP BY cliente HAVING COUNT(*) > 1",
+      "SELECT * FROM tabela WHERE cliente IS DUPLICATE",
+      "FIND DUPLICATES IN tabela",
+      "Não é possível identificar duplicados em SQL"
+    ],
+    correct: 0,
+    explanation: "Usando GROUP BY com HAVING COUNT(*) > 1, você agrupa por cliente e filtra apenas os grupos que aparecem mais de uma vez."
+  },
+  {
+    question: "O que é um índice em banco de dados?",
+    options: [
+      "Uma lista de capítulos do banco",
+      "Uma estrutura que acelera consultas, como o índice de um livro",
+      "A primeira linha de cada tabela",
+      "O número de identificação de cada registro"
+    ],
+    correct: 1,
+    explanation: "Índices são estruturas especiais que melhoram a velocidade de recuperação de dados, funcionando como o índice remissivo de um livro."
+  },
+  {
+    question: "Qual comando SQL é usado para modificar dados existentes?",
+    options: ["MODIFY", "CHANGE", "UPDATE", "ALTER"],
+    correct: 2,
+    explanation: "UPDATE é o comando para modificar registros existentes. ALTER modifica a estrutura da tabela (colunas, tipos, etc)."
+  },
+  {
+    question: "Em Python, como você conectaria a um banco SQLite?",
+    options: [
+      "import sqlite3; conn = sqlite3.connect('banco.db')",
+      "connect('banco.db', 'sqlite')",
+      "pip install db-sqlite",
+      "python --connect sqlite"
+    ],
+    correct: 0,
+    explanation: "O módulo sqlite3 é nativo do Python. Basta importá-lo e usar connect() com o caminho do arquivo do banco."
+  }
+];
+
+// Conquistas
+const ACHIEVEMENTS = {
+  "primeira_licao": { icon: "🎯", name: "Primeiro Passo", desc: "Completou sua primeira lição", condition: () => doneCount >= 1 },
+  "fera_python": { icon: "🐍", name: "Python Master", desc: "Completou todo o módulo Python", condition: () => getModuleDone("python") === getModuleTotal("python") },
+  "sql_master": { icon: "🗄️", name: "SQL Expert", desc: "Completou todo o módulo SQL", condition: () => getModuleDone("sql") === getModuleTotal("sql") },
+  "projetista": { icon: "🚀", name: "Projetista", desc: "Entregou todos os projetos", condition: () => getModuleDone("projetos") === getModuleTotal("projetos") },
+  "metade_caminho": { icon: "🏃", name: "Metade do Caminho", desc: "50% da trilha completa", condition: () => totalPct >= 50 },
+  "quase_la": { icon: "🌟", name: "Quase Lá!", desc: "75% da trilha completa", condition: () => totalPct >= 75 },
+  "completo": { icon: "👑", name: "Trilha Completa", desc: "100% da trilha finalizada", condition: () => totalPct >= 100 },
+  "sangue_no_olho": { icon: "🔥", name: "Sangue no Olho", desc: "7 dias consecutivos estudando", condition: () => getStreak() >= 7 },
+  "maratona": { icon: "⚡", name: "Maratonista", desc: "10+ lições em um dia", condition: () => todayCount >= 10 },
+  "entrevistador": { icon: "💼", name: "Entrevistador", desc: "Acertou todas as questões do quiz", condition: () => quizScore >= 5 }
+};
+
+// COACH IA
+const COACH_TIPS = {
+  ritmo: {
+    lento: [
+      "🐢 Ritmo tranquilo detectado! Que tal aumentar para 2 lições por dia? Você consegue!",
+      "📚 Estudar 15min/dia é melhor que 2h no fim de semana. Constância > intensidade!",
+      "⏰ Tente estudar sempre no mesmo horário - cria hábito mais rápido!"
+    ],
+    medio: [
+      "🚀 Bom ritmo! Você está na frente de 70% dos candidatos.",
+      "💡 Dica: revise as lições concluídas a cada 3 dias - fixação é chave!",
+      "🎯 Meta: chegar a 50% até o fim da semana?"
+    ],
+    rapido: [
+      "🔥 Você está VOANDO! Cuidado só pra não pular a prática - teoria sem código não gruda!",
+      "🏃 Ritmo intenso! Lembre-se de fazer pausas a cada 45min.",
+      "👑 Você é um outlier! Já pensou em aplicar pra vagas além do estágio?"
+    ]
+  },
+  motivacional: [
+    "💪 Cada lição concluída é um passo mais perto do SIM do Santander!",
+    "🧠 Seu cérebro é como um músculo - quanto mais exercita, mais forte fica!",
+    "🌟 Lembre-se: o não você já tem. Agora é correr atrás do SIM!",
+    "🎯 Foco no processo, não no resultado. A vaga é consequência!",
+    "📈 Cada minuto estudado é um investimento na sua carreira."
+  ],
+  tecnico: {
+    python: [
+      "🐍 Dica Python: use `if __name__ == '__main__':` para organizar seus scripts!",
+      "📊 Pandas: `df.describe()` te dá um resumo estatístico rápido do DataFrame.",
+      "⚡ Performance: List comprehension é mais rápido que loops tradicionais em Python."
+    ],
+    sql: [
+      "🗄️ SQL Pro: Sempre use `EXPLAIN` antes de queries complexas para ver o plano de execução.",
+      "🔍 Dica: Índices em colunas usadas no WHERE aceleram consultas em 10x ou mais!",
+      "💼 Entrevista: Saber a diferença entre HAVING e WHERE é pergunta certa no processo seletivo!"
+    ]
+  },
+  progresso: {
+    0: "🎬 Começar é a parte mais difícil - e você já fez isso! Parabéns!",
+    10: "🌟 10%! Você já sabe mais que quem nunca começou.",
+    25: "📚 25% - Um quarto do caminho! O ritmo está ótimo.",
+    50: "🏔️ METADE DO CAMINHO! A vista do topo já começa a aparecer!",
+    75: "🚀 75%! Você está na reta final! Foco total!",
+    90: "🏁 90%! Faltam poucos detalhes! Não desacelere agora!",
+    100: "👑 100% CONCLUÍDO! Você zerou a trilha! Hora de atualizar o LinkedIn!"
+  }
+};
+
+let checked = {};
+let activeTab = 'python';
+let quizScore = 0;
+let quizCurrent = 0;
+let quizAnswered = [];
+let simuladoActive = false;
+let simuladoTime = 1800;
+let simuladoScore = 0;
+let dailyHistory = [];
+let currentTheme = 'light';
+let unlockedAchievements = [];
+let doneCount = 0;
+let totalPct = 0;
+let todayCount = 0;
+
+// ─── SINCRONIZAÇÃO ────────────────────────────────────
+async function syncToGoogleSheets(action, data) {
+  try {
+    await fetch(WEBHOOK_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action, ...data })
+    });
+  } catch(e) {
+    console.error('Erro ao sincronizar:', e);
+  }
+}
+
+// ─── STORAGE ──────────────────────────────────────────
+function loadStorage() {
+  try {
+    const r = localStorage.getItem('trilha_checked');
+    if (r) checked = JSON.parse(r);
+    const h = localStorage.getItem('trilha_history');
+    if (h) dailyHistory = JSON.parse(h);
+    const t = localStorage.getItem('trilha_theme');
+    if (t) changeTheme(t);
+    const q = localStorage.getItem('trilha_quiz');
+    if (q) {
+      const qData = JSON.parse(q);
+      quizScore = qData.score || 0;
+      quizAnswered = qData.answered || [];
+    }
+  } catch(e) {
+    checked = {};
+    dailyHistory = [];
+  }
+}
+
+function saveStorage() {
+  try {
+    localStorage.setItem('trilha_checked', JSON.stringify(checked));
+    localStorage.setItem('trilha_history', JSON.stringify(dailyHistory));
+    localStorage.setItem('trilha_theme', currentTheme);
+    localStorage.setItem('trilha_quiz', JSON.stringify({ score: quizScore, answered: quizAnswered }));
+  } catch(e) {
+    console.error("Erro ao salvar:", e);
+  }
+}
+
+// ─── ANOTAÇÕES ────────────────────────────────────────
+function getNotes(lessonId) {
+  try {
+    const notes = JSON.parse(localStorage.getItem('trilha_notes') || '{}');
+    return notes[lessonId] || '';
+  } catch(e) {
+    return '';
+  }
+}
+
+function saveNote(lessonId, note) {
+  try {
+    const notes = JSON.parse(localStorage.getItem('trilha_notes') || '{}');
+    notes[lessonId] = note;
+    localStorage.setItem('trilha_notes', JSON.stringify(notes));
+    const s = document.getElementById('save-status');
+    s.textContent = '✓ Anotação salva';
+    setTimeout(() => { s.textContent = ''; }, 1500);
+  } catch(e) {
+    console.error("Erro ao salvar nota:", e);
+  }
+}
+
+function toggleNoteEditor(lessonId) {
+  const noteDiv = document.getElementById(`note-${lessonId}`);
+  if (noteDiv) {
+    const isVisible = noteDiv.style.display === 'block';
+    noteDiv.style.display = isVisible ? 'none' : 'block';
+    if (!isVisible) {
+      const textarea = noteDiv.querySelector('textarea');
+      if (textarea) {
+        textarea.value = getNotes(lessonId);
+        textarea.focus();
+      }
+    }
+  }
+}
+
+// ─── STREAK ───────────────────────────────────────────
+function getStreak() {
+  if (dailyHistory.length === 0) return 0;
+  let streak = 0;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  
+  for (let i = dailyHistory.length - 1; i >= 0; i--) {
+    const day = new Date(dailyHistory[i]);
+    day.setHours(0, 0, 0, 0);
+    const diffDays = Math.floor((today - day) / (1000 * 60 * 60 * 24));
+    if (diffDays === streak) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function recordStudyDay() {
+  const today = new Date().toISOString().split('T')[0];
+  if (!dailyHistory.includes(today)) {
+    dailyHistory.push(today);
+    checkAchievements();
+  }
+}
+
+// ─── THEME ────────────────────────────────────────────
+function changeTheme(theme) {
+  currentTheme = theme;
+  document.body.setAttribute('data-theme', theme === 'light' ? '' : theme);
+  document.querySelectorAll('.theme-btn').forEach(b => {
+    const themes = { '☀️': 'light', '🌙': 'dark', '🔴': 'santander', '💻': 'terminal' };
+    const key = b.textContent.trim().charAt(0) === '☀' ? '☀️' : b.textContent.trim().slice(0, 2);
+    b.classList.toggle('active', themes[key] === theme);
+  });
+  saveStorage();
+}
+
+// ─── TOGGLE ───────────────────────────────────────────
+async function toggle(id, val) {
+  checked[id] = val;
+  const lt = document.getElementById('lt-' + id);
+  if (lt) lt.className = 'lesson-title' + (val ? ' done' : '');
+  
+  let title = '';
+  let modulo = '';
+  for (const [mod, sections] of Object.entries(CURRICULUM)) {
+    for (const section of sections) {
+      const lesson = section.lessons.find(l => l.id === id);
+      if (lesson) {
+        title = lesson.title;
+        modulo = mod === 'python' ? 'Python' : mod === 'sql' ? 'Banco de Dados' : 'Projetos';
+        break;
+      }
+    }
+    if (title) break;
+  }
+  
+  if (val) recordStudyDay();
+  updateStats();
+  checkAchievements();
+  
+  await syncToGoogleSheets('toggle', {
+    id: id,
+    checked: val,
+    title: title,
+    modulo: modulo
+  });
+  
+  saveStorage();
+  if (val) maybeConfetti();
+}
+
+// ─── MÉTRICAS ─────────────────────────────────────────
+function allLessons() {
+  const all = [];
+  Object.values(CURRICULUM).flat().forEach(sec => sec.lessons.forEach(l => all.push(l)));
+  return all;
+}
+
+function getModuleDone(module) {
+  const secs = CURRICULUM[module] || [];
+  const lessons = secs.flatMap(s => s.lessons);
+  return lessons.filter(l => checked[l.id]).length;
+}
+
+function getModuleTotal(module) {
+  const secs = CURRICULUM[module] || [];
+  return secs.flatMap(s => s.lessons).length;
+}
+
+function updateStats() {
+  const all = allLessons();
+  doneCount = all.filter(l => checked[l.id]).length;
+  totalPct = all.length ? Math.round(doneCount / all.length * 100) : 0;
+  
+  const today = new Date().toISOString().split('T')[0];
+  todayCount = dailyHistory.filter(d => d === today).length;
+  
+  document.getElementById('stat-done').textContent = doneCount;
+  document.getElementById('stat-total').textContent = all.length;
+  document.getElementById('stat-pct').textContent = totalPct + '%';
+  document.getElementById('main-bar').style.width = totalPct + '%';
+  
+  const msgs = [
+    [0, 0, "Você está começando — isso já é coragem!"],
+    [1, 20, "Ótimo início! Mantenha o ritmo diário."],
+    [21, 50, "Você já sabe mais que muitos candidatos!"],
+    [51, 80, "Incrível! Você está quase lá."],
+    [81, 99, "Quase 100%! O Santander vai adorar você."],
+    [100, 100, "🎉 Trilha concluída! Hora de mandar o currículo!"]
+  ];
+  const [,, msg] = msgs.find(([a,b]) => totalPct >= a && totalPct <= b) || msgs[0];
+  document.getElementById('prog-label').textContent = msg;
+  document.getElementById('prog-right').textContent = doneCount + '/' + all.length;
+  document.getElementById('streak-text').textContent = `Streak: ${getStreak()} dias`;
+}
+
+// ─── CONQUISTAS ───────────────────────────────────────
+function checkAchievements() {
+  const newUnlocks = [];
+  
+  for (const [key, achievement] of Object.entries(ACHIEVEMENTS)) {
+    if (!unlockedAchievements.includes(key) && achievement.condition()) {
+      unlockedAchievements.push(key);
+      newUnlocks.push(achievement);
+    }
+  }
+  
+  if (newUnlocks.length > 0) {
+    const modal = document.getElementById('achievement-modal');
+    const msg = document.getElementById('achievement-message');
+    msg.innerHTML = newUnlocks.map(a => 
+      `<p style="font-size: 18px; margin: 10px 0;">${a.icon} ${a.name}</p>
+       <p style="color: var(--color-text-secondary)">${a.desc}</p>`
+    ).join('<hr>');
+    modal.classList.add('show');
+  }
+  
+  renderAchievements();
+}
+
+function closeModal() {
+  document.getElementById('achievement-modal').classList.remove('show');
+}
+
+function renderAchievements() {
+  const el = document.getElementById('tab-achievements');
+  if (el && !el.classList.contains('section-hidden')) {
+    let html = '<h3 style="margin-bottom:15px;">🏆 Conquistas Desbloqueadas</h3>';
+    html += '<div class="achievements-grid">';
+    
+    for (const [key, achievement] of Object.entries(ACHIEVEMENTS)) {
+      const unlocked = unlockedAchievements.includes(key);
+      html += `
+        <div class="achievement-card ${unlocked ? 'unlocked' : ''}">
+          <div class="achievement-icon">${achievement.icon}</div>
+          <div class="achievement-name">${achievement.name}</div>
+          <div class="achievement-desc">${unlocked ? achievement.desc : '???'}</div>
+        </div>
+      `;
+    }
+    
+    html += '</div>';
+    el.innerHTML = html;
+  }
+}
+
+// ─── QUIZ ─────────────────────────────────────────────
+function renderQuiz() {
+  const el = document.getElementById('tab-quiz');
+  const answeredCount = quizAnswered.length;
+  
+  let html = `
+    <div class="quiz-container">
+      <h3 style="margin-bottom:10px;">🎯 Simulado de Entrevista - Banco de Dados</h3>
+      <p style="color: var(--color-text-secondary); margin-bottom: 15px;">
+        Acertos: ${quizScore}/${QUIZ_QUESTIONS.length} | Respondidas: ${answeredCount}/${QUIZ_QUESTIONS.length}
+      </p>
+  `;
+  
+  if (quizAnswered.length >= QUIZ_QUESTIONS.length) {
+    html += `
+      <div style="text-align: center; padding: 20px;">
+        <p style="font-size: 24px; margin-bottom: 10px;">🎉</p>
+        <p style="font-size: 18px; color: var(--color-text-primary);">Você completou todas as questões!</p>
+        <p style="color: var(--color-text-secondary);">Placar final: ${quizScore}/${QUIZ_QUESTIONS.length}</p>
+        <button class="btn-primary" onclick="resetQuiz()" style="margin-top: 15px;">
+          🔄 Reiniciar Quiz
+        </button>
+      </div>
+    `;
+  } else {
+    const q = QUIZ_QUESTIONS[quizCurrent];
+    html += `
+      <div class="quiz-question">
+        <strong>Questão ${quizCurrent + 1}/${QUIZ_QUESTIONS.length}:</strong> ${q.question}
+      </div>
+      <div id="quiz-options">
+        ${q.options.map((opt, i) => `
+          <button class="quiz-option" onclick="answerQuiz(${i})">${opt}</button>
+        `).join('')}
+      </div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+    `;
+  }
+  
+  html += '</div>';
+  if (el) el.innerHTML = html;
+}
+
+function answerQuiz(index) {
+  const q = QUIZ_QUESTIONS[quizCurrent];
+  const feedback = document.getElementById('quiz-feedback');
+  const options = document.querySelectorAll('#quiz-options .quiz-option');
+  
+  options.forEach((opt, i) => {
+    opt.disabled = true;
+    if (i === q.correct) opt.classList.add('correct');
+    if (i === index && i !== q.correct) opt.classList.add('wrong');
+  });
+  
+  if (index === q.correct) quizScore++;
+  quizAnswered.push(quizCurrent);
+  
+  feedback.style.display = 'block';
+  feedback.style.background = index === q.correct ? 'var(--color-background-success)' : 'var(--color-background-danger)';
+  feedback.style.color = index === q.correct ? 'var(--color-text-success)' : 'var(--color-text-danger)';
+  feedback.innerHTML = `
+    <strong>${index === q.correct ? '✅ Correto!' : '❌ Incorreto'}</strong><br>
+    ${q.explanation}
+  `;
+  
+  checkAchievements();
+  saveStorage();
+  
+  setTimeout(() => {
+    if (quizCurrent < QUIZ_QUESTIONS.length - 1) {
+      quizCurrent++;
+      renderQuiz();
+    } else {
+      renderQuiz();
+    }
+  }, 3000);
+}
+
+function resetQuiz() {
+  quizScore = 0;
+  quizCurrent = 0;
+  quizAnswered = [];
+  saveStorage();
+  renderQuiz();
+}
+
+// ─── GRÁFICO ──────────────────────────────────────────
+function renderGraph() {
+  const el = document.getElementById('tab-graph');
+  
+  const weeks = ['Semana 1', 'Semana 2', 'Semana 3', 'Semana 4', 'Semana 5', 'Semana 6'];
+  const progressData = [];
+  for (let i = 0; i < weeks.length; i++) {
+    progressData.push(Math.min(totalPct, (i + 1) * (100 / weeks.length)));
+  }
+  const targetData = weeks.map((_, i) => Math.min(100, (i + 1) * (100 / weeks.length)));
+  
+  el.innerHTML = `
+    <div class="graph-container">
+      <div class="graph-title">📊 Evolução do Progresso</div>
+      <canvas id="progressGraph" height="300"></canvas>
+      <div style="display: flex; gap: 15px; justify-content: center; margin-top: 10px; font-size: 12px;">
+        <span>🟢 Seu progresso</span>
+        <span>⚪ Ritmo ideal</span>
+      </div>
+    </div>
+  `;
+  
+  setTimeout(() => {
+    const canvas = document.getElementById('progressGraph');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const width = canvas.parentElement.offsetWidth - 32;
+    canvas.width = width;
+    
+    const chartHeight = 250;
+    const chartWidth = width - 60;
+    const startX = 40;
+    const startY = 20;
+    
+    ctx.strokeStyle = '#e5e7eb';
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 4; i++) {
+      const y = startY + (chartHeight * i / 4);
+      ctx.beginPath();
+      ctx.moveTo(startX, y);
+      ctx.lineTo(startX + chartWidth, y);
+      ctx.stroke();
+      ctx.fillStyle = '#6b7280';
+      ctx.font = '11px system-ui';
+      ctx.fillText((100 - i * 25) + '%', 5, y + 4);
+    }
+    
+    const drawLine = (data, color, dashed = false) => {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 3;
+      if (dashed) ctx.setLineDash([8, 4]);
+      else ctx.setLineDash([]);
+      
+      ctx.beginPath();
+      data.forEach((val, i) => {
+        const x = startX + (chartWidth * i / (data.length - 1));
+        const y = startY + chartHeight - (chartHeight * val / 100);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      
+      data.forEach((val, i) => {
+        const x = startX + (chartWidth * i / (data.length - 1));
+        const y = startY + chartHeight - (chartHeight * val / 100);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(x, y, 5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    };
+    
+    drawLine(progressData, '#1D9E75');
+    drawLine(targetData, '#9ca3af', true);
+    
+    ctx.fillStyle = '#6b7280';
+    ctx.font = '11px system-ui';
+    weeks.forEach((week, i) => {
+      const x = startX + (chartWidth * i / (weeks.length - 1));
+      ctx.fillText(week, x - 20, startY + chartHeight + 20);
+    });
+  }, 100);
+}
+
+// ─── SIMULADO ─────────────────────────────────────────
+function startSimulado() {
+  simuladoActive = true;
+  simuladoTime = 1800;
+  simuladoScore = 0;
+  renderSimulado();
+  
+  const timer = setInterval(() => {
+    simuladoTime--;
+    const timerEl = document.getElementById('simulado-timer');
+    if (timerEl) timerEl.textContent = formatTime(simuladoTime);
+    if (simuladoTime <= 0 || !simuladoActive) {
+      clearInterval(timer);
+      simuladoActive = false;
+      renderSimulado();
+    }
+  }, 1000);
+}
+
+function formatTime(seconds) {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+}
+
+function renderSimulado() {
+  const el = document.getElementById('tab-simulado');
+  
+  if (!simuladoActive) {
+    el.innerHTML = `
+      <div class="simulado-container">
+        <h3 style="margin-bottom:15px;">⚡ Simulado Santander</h3>
+        <p style="color: var(--color-text-secondary); margin-bottom: 15px;">
+          Simule um desafio real de banco de dados com tempo limitado!<br>
+          Você terá 30 minutos para resolver 3 desafios.
+        </p>
+        <button class="btn-primary" onclick="startSimulado()">
+          🚀 Iniciar Simulado
+        </button>
+        ${simuladoScore > 0 ? `<p style="margin-top: 15px; color: var(--color-text-success);">Último score: ${simuladoScore}/3</p>` : ''}
+      </div>
+    `;
+  } else {
+    const tasks = [
+      {
+        title: "Desafio 1: Consulta de Inadimplentes",
+        description: "Escreva uma query SQL para encontrar clientes com pagamentos atrasados há mais de 30 dias.",
+        hint: "Use DATEDIFF entre data_vencimento e data_pagamento",
+        answer: "SELECT cliente, DATEDIFF('day', data_vencimento, GETDATE()) as dias_atraso FROM pagamentos WHERE data_pagamento IS NULL AND DATEDIFF('day', data_vencimento, GETDATE()) > 30"
+      },
+      {
+        title: "Desafio 2: Relatório de Agências",
+        description: "Crie uma query que mostre o total de transações e valor total por agência nos últimos 7 dias.",
+        hint: "Use GROUP BY com COUNT e SUM, filtrando por data",
+        answer: "SELECT agencia, COUNT(*) as total_trans, SUM(valor) as valor_total FROM transacoes WHERE data >= DATEADD('day', -7, GETDATE()) GROUP BY agencia"
+      },
+      {
+        title: "Desafio 3: Análise Python",
+        description: "Escreva uma função Python que receba um DataFrame do Pandas com transações e retorne os 10 clientes com maior volume.",
+        hint: "Use groupby, sum e nlargest",
+        answer: "def top_clientes(df):\n    return df.groupby('cliente')['valor'].sum().nlargest(10)"
+      }
+    ];
+    
+    const currentTask = tasks[0];
+    el.innerHTML = `
+      <div class="simulado-container">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3>⚡ Simulado em Andamento</h3>
+          <button onclick="simuladoActive = false; renderSimulado()" style="background: var(--color-background-danger); color: white; border: none; padding: 8px 15px; border-radius: var(--border-radius-md); cursor: pointer;">
+            Parar
+          </button>
+        </div>
+        <div class="simulado-timer" id="simulado-timer">${formatTime(simuladoTime)}</div>
+        <div class="simulado-task">
+          <h4 style="color: var(--color-text-primary); margin-bottom: 10px;">${currentTask.title}</h4>
+          <p style="color: var(--color-text-secondary); margin-bottom: 10px;">${currentTask.description}</p>
+          <details style="margin-top: 10px;">
+            <summary style="cursor: pointer; color: var(--color-text-info);">💡 Dica</summary>
+            <p style="margin-top: 5px; color: var(--color-text-secondary);">${currentTask.hint}</p>
+          </details>
+          <details style="margin-top: 10px;">
+            <summary style="cursor: pointer; color: var(--color-text-success);">✅ Ver solução</summary>
+            <div class="simulado-code" style="margin-top: 10px;">${currentTask.answer}</div>
+          </details>
+        </div>
+      </div>
+    `;
+  }
+}
+
+// ─── COACH IA ─────────────────────────────────────────
+function getCoachMessage() {
+  const messages = [];
+  
+  const milestone = [0, 10, 25, 50, 75, 90, 100].reverse().find(m => totalPct >= m);
+  if (milestone !== undefined && COACH_TIPS.progresso[milestone]) {
+    messages.push(COACH_TIPS.progresso[milestone]);
+  }
+  
+  const weekAgo = new Date();
+  weekAgo.setDate(weekAgo.getDate() - 7);
+  const thisWeek = dailyHistory.filter(d => new Date(d) >= weekAgo).length;
+  
+  let ritmo;
+  if (thisWeek <= 2) ritmo = 'lento';
+  else if (thisWeek <= 7) ritmo = 'medio';
+  else ritmo = 'rapido';
+  
+  messages.push(COACH_TIPS.ritmo[ritmo][Math.floor(Math.random() * COACH_TIPS.ritmo[ritmo].length)]);
+  
+  if (activeTab === 'python' || activeTab === 'sql') {
+    const tips = COACH_TIPS.tecnico[activeTab];
+    messages.push(tips[Math.floor(Math.random() * tips.length)]);
+  }
+  
+  messages.push(COACH_TIPS.motivacional[Math.floor(Math.random() * COACH_TIPS.motivacional.length)]);
+  
+  return messages;
+}
+
+function renderCoach() {
+  const el = document.getElementById('tab-coach');
+  const messages = getCoachMessage();
+  
+  const all = allLessons();
+  const done = all.filter(l => checked[l.id]).length;
+  const pct = all.length ? Math.round(done / all.length * 100) : 0;
+  const streak = getStreak();
+  const today = new Date().toISOString().split('T')[0];
+  const todayDone = dailyHistory.filter(d => d === today).length;
+  
+  let html = `
+    <div class="coach-container">
+      <div class="coach-header">
+        <span class="coach-icon">🧠</span>
+        <div>
+          <div class="coach-title">IA Coach</div>
+          <div class="coach-subtitle">Seu mentor pessoal de estudos</div>
+        </div>
+      </div>
+      
+      <div class="coach-card">
+        <div class="coach-card-title">📊 Diagnóstico Atual</div>
+        <div class="coach-stats">
+          <div>
+            <span class="coach-stat-label">Progresso:</span>
+            <strong class="coach-stat-value">${pct}%</strong>
+          </div>
+          <div>
+            <span class="coach-stat-label">Streak:</span>
+            <strong class="coach-stat-value">${streak} dias 🔥</strong>
+          </div>
+          <div>
+            <span class="coach-stat-label">Hoje:</span>
+            <strong class="coach-stat-value">${todayDone} lições</strong>
+          </div>
+          <div>
+            <span class="coach-stat-label">Concluídas:</span>
+            <strong class="coach-stat-value">${done}/${all.length}</strong>
+          </div>
+        </div>
+      </div>
+      
+      <div class="coach-card" style="background: var(--color-background-info);">
+        <div class="coach-card-title" style="color: var(--color-text-info);">🎯 Recomendações Personalizadas</div>
+  `;
+  
+  const icons = ['📈', '💪', '🔧', '🌟'];
+  messages.forEach((msg, i) => {
+    html += `
+      <div style="display: flex; gap: 10px; margin-bottom: 12px; align-items: flex-start;">
+        <span style="font-size: 18px;">${icons[i] || '💡'}</span>
+        <p style="font-size: 13px; color: var(--color-text-primary); line-height: 1.5;">${msg}</p>
+      </div>
+    `;
+  });
+  
+  html += `</div>
+      
+      <div class="coach-card">
+        <div class="coach-card-title">🎯 Sugestão de Foco</div>
+        <div style="font-size: 13px; color: var(--color-text-secondary); line-height: 1.6;">
+  `;
+  
+  const modules = [
+    { name: 'Python', key: 'python' },
+    { name: 'Banco de Dados', key: 'sql' },
+    { name: 'Projetos', key: 'projetos' }
+  ];
+  
+  modules.forEach(mod => {
+    const modDone = getModuleDone(mod.key);
+    const modTotal = getModuleTotal(mod.key);
+    const modPct = Math.round(modDone / modTotal * 100);
+    
+    html += `
+      <div style="margin-bottom: 8px;">
+        <strong>${mod.name}:</strong> ${modPct}% concluído
+        <div style="background:var(--color-background-secondary); border-radius: 5px; height: 6px; margin-top: 4px;">
+          <div style="width:${modPct}%; height: 100%; background: #1D9E75; border-radius: 5px;"></div>
+        </div>
+      </div>
+    `;
+  });
+  
+  const lowest = modules.reduce((prev, curr) => {
+    const prevPct = Math.round(getModuleDone(prev.key) / getModuleTotal(prev.key) * 100);
+    const currPct = Math.round(getModuleDone(curr.key) / getModuleTotal(curr.key) * 100);
+    return currPct < prevPct ? curr : prev;
+  });
+  
+  html += `
+          <p style="margin-top: 12px; padding: 10px; background: var(--color-background-warning); border-radius: 6px; color: var(--color-text-warning);">
+            💡 <strong>Foco sugerido:</strong> ${lowest.name} está com menor progresso. Que tal avançar nele hoje?
+          </p>
+        </div>
+      </div>
+    </div>
+  `;
+  
+  el.innerHTML = html;
+}
+
+// ─── RENDER PRINCIPAL ─────────────────────────────────
+function renderSections(tabId, secs) {
+  const el = document.getElementById('tab-' + tabId);
+  if (!el) return;
+  el.innerHTML = '';
+
+  if (tabId === 'config') {
+    el.innerHTML = renderConfig();
+    return;
+  }
+
+  secs.forEach(sec => {
+    const doneSec = sec.lessons.filter(l => checked[l.id]).length;
+    const pct = Math.round(doneSec / sec.lessons.length * 100);
+    const div = document.createElement('div');
+    div.className = 'section-card';
+    div.innerHTML = `
+      <div class="section-header" onclick="toggleSection('body-${sec.id}', this)">
+        <div class="section-title">
+          <span class="section-icon">${sec.icon}</span>
+          <span class="section-name">${sec.name}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="section-meta">${doneSec}/${sec.lessons.length}</span>
+          <div class="section-progress-mini"><div class="section-progress-mini-fill" style="width:${pct}%"></div></div>
+          <span class="chevron" id="chev-${sec.id}">▶</span>
+        </div>
+      </div>
+      <div class="section-body" id="body-${sec.id}">
+        <div class="tip-box">${sec.tip}</div>
+        ${sec.lessons.map(l => `
+          <div class="lesson-item" id="item-${l.id}">
+            <input type="checkbox" class="lesson-check" ${checked[l.id] ? 'checked' : ''} onchange="toggle('${l.id}', this.checked)">
+            <div class="lesson-info">
+              <div class="lesson-title ${checked[l.id] ? 'done' : ''}" id="lt-${l.id}">
+                ${l.title}
+                <button onclick="event.stopPropagation(); toggleNoteEditor('${l.id}')" 
+                  class="note-btn" title="Adicionar anotação">📝</button>
+              </div>
+              <div class="lesson-tags">${l.tags.map(t => `<span class="tag tag-${t}">${tagLabel(t)}</span>`).join('')}</div>
+              <div id="note-${l.id}" style="display:none; margin-top:10px; padding:10px; background:var(--color-background-secondary); border-radius:var(--border-radius-md);">
+                <textarea 
+                  placeholder="Escreva suas anotações aqui... (dicas, insights, dúvidas)"
+                  style="width:100%; min-height:60px; background:var(--color-background-primary); color:var(--color-text-primary); border:0.5px solid var(--color-border-secondary); border-radius:6px; padding:8px; font-family:inherit; font-size:13px; resize:vertical;"
+                  onblur="saveNote('${l.id}', this.value)"
+                >${getNotes(l.id)}</textarea>
+                <div style="display:flex; justify-content:flex-end; gap:5px; margin-top:5px;">
+                  <button onclick="saveNote('${l.id}', document.querySelector('#note-${l.id} textarea').value); toggleNoteEditor('${l.id}')" 
+                    style="padding:4px 10px; background:#1D9E75; color:white; border:none; border-radius:4px; cursor:pointer; font-size:11px;">
+                    💾 Salvar
+                  </button>
+                  <button onclick="toggleNoteEditor('${l.id}')" 
+                    style="padding:4px 10px; background:var(--color-background-primary); color:var(--color-text-secondary); border:0.5px solid var(--color-border-secondary); border-radius:4px; cursor:pointer; font-size:11px;">
+                    ✖ Fechar
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="lesson-mins">~${l.mins}min</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    el.appendChild(div);
+  });
+}
+
+function renderConfig() {
+  const all = allLessons();
+  const done = all.filter(l => checked[l.id]);
+  const pct = all.length ? Math.round(done.length / all.length * 100) : 0;
+
+  let html = `
+    <div class="sheet-banner" style="background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 12px; margin-bottom: 1rem; font-size: 13px; color: var(--color-text-secondary); line-height: 1.6;">
+      <strong>🔗 Integração com Google Sheets</strong><br>
+      Seu progresso é salvo automaticamente no Google Sheets!<br><br>
+      <strong>Web App URL:</strong><br>
+      <code style="font-size:11px;word-break:break-all;">${WEBHOOK_URL}</code><br><br>
+      <button onclick="syncAllToGoogleSheets()" style="margin-top:8px;padding:8px 12px;background:#1D9E75;color:white;border:none;border-radius:6px;cursor:pointer;font-size:13px;">
+        🔄 Forçar sincronização completa
+      </button>
+    </div>
+    <div class="section-card" style="padding:1rem;">
+      <div style="font-weight:500;margin-bottom:10px;font-size:15px;">Resumo do progresso</div>
+  `;
+  
+  Object.entries(CURRICULUM).forEach(([tab, secs]) => {
+    const names = { python: 'Python', sql: 'Banco de Dados', projetos: 'Projetos' };
+    const tabAll = secs.flatMap(s => s.lessons);
+    const tabDone = tabAll.filter(l => checked[l.id]).length;
+    const tPct = Math.round(tabDone / tabAll.length * 100);
+    html += `
+      <div style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+          <span>${names[tab]}</span><span style="color:var(--color-text-secondary)">${tabDone}/${tabAll.length} — ${tPct}%</span>
+        </div>
+        <div style="background:var(--color-background-secondary);border-radius:10px;height:7px;overflow:hidden;">
+          <div style="width:${tPct}%;height:100%;background:#1D9E75;border-radius:10px;"></div>
+        </div>
+      </div>
+    `;
+  });
+  
+  html += `
+    </div>
+    <button onclick="copiarJSON()" style="width:100%;margin-top:0.75rem;padding:10px;border:0.5px solid var(--color-border-secondary);background:#e0f2fe;border-radius:var(--border-radius-md);cursor:pointer;font-size:13px;font-family:inherit;color:#0369a1;font-weight:500;">
+      📋 Copiar progresso (JSON)
+    </button>
+    <button onclick="resetAll()" style="width:100%;margin-top:8px;padding:10px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);border-radius:var(--border-radius-md);cursor:pointer;font-size:13px;font-family:inherit;color:var(--color-text-danger);">
+      🗑️ Zerar todo o progresso
+    </button>
+  `;
+  return html;
+}
+
+function tagLabel(t) {
+  const m = { teoria: 'teoria', pratica: 'prática', exercicio: 'exercício', projeto: 'projeto', dificil: 'difícil', facil: 'fácil' };
+  return m[t] || t;
+}
+
+function toggleSection(id, header) {
+  const body = document.getElementById(id);
+  const secId = id.replace('body-', '');
+  const chev = document.getElementById('chev-' + secId);
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  if (chev) chev.classList.toggle('open', !isOpen);
+}
+
+function maybeConfetti() {
+  if (doneCount % 5 === 0 || totalPct === 100) runConfetti();
+}
+
+async function syncAllToGoogleSheets() {
+  await syncToGoogleSheets('syncAll', { checked });
+  const s = document.getElementById('save-status');
+  s.textContent = '✅ Sincronização completa!';
+  setTimeout(() => { s.textContent = ''; }, 2000);
+}
+
+function copiarJSON() {
+  const json = JSON.stringify(checked, null, 2);
+  navigator.clipboard.writeText(json).then(() => {
+    const s = document.getElementById('save-status');
+    s.textContent = '✅ JSON copiado!';
+    setTimeout(() => { s.textContent = ''; }, 2000);
+  });
+}
+
+async function resetAll() {
+  if (!confirm('Tem certeza? Todo o progresso será apagado.')) return;
+  checked = {};
+  quizScore = 0;
+  quizCurrent = 0;
+  quizAnswered = [];
+  dailyHistory = [];
+  unlockedAchievements = [];
+  localStorage.removeItem('trilha_notes');
+  await syncToGoogleSheets('syncAll', { checked: {} });
+  saveStorage();
+  renderAll();
+  updateStats();
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  const tabs = ['python', 'sql', 'projetos', 'quiz', 'graph', 'achievements', 'simulado', 'coach', 'config'];
+  const tabNames = ['🐍 Python', '🗄️ SQL', '🚀 Projetos', '🎯 Quiz', '📊 Gráfico', '🏆 Conquistas', '⚡ Simulado', '🧠 Coach', '⚙️ Config'];
+  
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', i < tabs.length && tabs[i] === tab);
+    if (i < tabs.length) b.textContent = tabNames[i];
+  });
+  
+  tabs.forEach(t => {
+    const el = document.getElementById('tab-' + t);
+    if (el) el.classList.toggle('section-hidden', t !== tab);
+  });
+  
+  if (tab === 'quiz') renderQuiz();
+  if (tab === 'graph') renderGraph();
+  if (tab === 'achievements') renderAchievements();
+  if (tab === 'simulado') renderSimulado();
+  if (tab === 'coach') renderCoach();
+  if (tab === 'config') renderSections('config', []);
+}
+
+function renderAll() {
+  renderSections('python', CURRICULUM.python);
+  renderSections('sql', CURRICULUM.sql);
+  renderSections('projetos', CURRICULUM.projetos);
+}
+
+function runConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const ctx = canvas.getContext('2d');
+  const pieces = Array.from({length: 60}, () => ({
+    x: Math.random() * canvas.width,
+    y: -10,
+    r: Math.random() * 6 + 3,
+    d: Math.random() * 2 + 1,
+    color: ['#1D9E75', '#378ADD', '#EF9F27', '#D4537E', '#7F77DD'][Math.floor(Math.random()*5)],
+    vx: (Math.random()-0.5)*3
+  }));
+  let frames = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      p.y += p.d;
+      p.x += p.vx;
+    });
+    frames++;
+    if (frames < 90) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+// ─── INIT ─────────────────────────────────────────────
+(function() {
+  loadStorage();
+  renderAll();
+  updateStats();
+  checkAchievements();
+})();
+</script>
+</body>
+</html>
