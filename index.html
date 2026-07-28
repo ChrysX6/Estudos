@@ -744,7 +744,7 @@ function getStreak() {
   today.setHours(0, 0, 0, 0);
   
   for (let i = dailyHistory.length - 1; i >= 0; i--) {
-    const day = new Date(dailyHistory[i]);
+    const day = parseLocalDate(dailyHistory[i]); // ← mudou aqui
     day.setHours(0, 0, 0, 0);
     const diffDays = Math.floor((today - day) / (1000 * 60 * 60 * 24));
     if (diffDays === streak) streak++;
@@ -753,6 +753,11 @@ function getStreak() {
   return streak;
 }
 
+function parseLocalDate(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+  
 function recordStudyDay() {
   const today = new Date().toISOString().split('T')[0];
   if (!dailyHistory.includes(today)) {
