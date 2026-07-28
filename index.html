@@ -638,6 +638,7 @@ const COACH_TIPS = {
 };
 
 let checked = {};
+let completionDates = {}; // { lessonId: 'YYYY-MM-DD' } — usado para streak e gráfico reais
 let activeTab = 'python';
 let quizScore = 0;
 let quizCurrent = 0;
@@ -651,6 +652,19 @@ let unlockedAchievements = [];
 let doneCount = 0;
 let totalPct = 0;
 let todayCount = 0;
+
+// ─── DATA HELPERS ─────────────────────────────────────
+// Parseia uma string 'YYYY-MM-DD' como data LOCAL (evita o bug de
+// new Date('YYYY-MM-DD') interpretar como UTC e "voltar" um dia
+// em fusos negativos como o do Brasil).
+function parseLocalDate(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+function todayStr() {
+  return new Date().toISOString().split('T')[0];
+}
 
 // ─── SINCRONIZAÇÃO ────────────────────────────────────
 async function syncToGoogleSheets(action, data) {
@@ -673,6 +687,8 @@ function loadStorage() {
     if (r) checked = JSON.parse(r);
     const h = localStorage.getItem('trilha_history');
     if (h) dailyHistory = JSON.parse(h);
+    const c = localStorage.getItem('trilha_completion_dates');
+    if (c) completionDates = JSON.parse(c);
     const t = localStorage.getItem('trilha_theme');
     if (t) changeTheme(t);
     const q = localStorage.getItem('trilha_quiz');
@@ -684,6 +700,7 @@ function loadStorage() {
   } catch(e) {
     checked = {};
     dailyHistory = [];
+    completionDates = {};
   }
 }
 
@@ -691,6 +708,7 @@ function saveStorage() {
   try {
     localStorage.setItem('trilha_checked', JSON.stringify(checked));
     localStorage.setItem('trilha_history', JSON.stringify(dailyHistory));
+    localStorage.setItem('trilha_completion_dates', JSON.stringify(completionDates));
     localStorage.setItem('trilha_theme', currentTheme);
     localStorage.setItem('trilha_quiz', JSON.stringify({ score: quizScore, answered: quizAnswered }));
   } catch(e) {
@@ -744,7 +762,7 @@ function getStreak() {
   today.setHours(0, 0, 0, 0);
   
   for (let i = dailyHistory.length - 1; i >= 0; i--) {
-    const day = parseLocalDate(dailyHistory[i]); // ← mudou aqui
+    const day = parseLocalDate(dailyHistory[i]);
     day.setHours(0, 0, 0, 0);
     const diffDays = Math.floor((today - day) / (1000 * 60 * 60 * 24));
     if (diffDays === streak) streak++;
@@ -753,13 +771,8 @@ function getStreak() {
   return streak;
 }
 
-function parseLocalDate(dateStr) {
-  const [y, m, d] = dateStr.split('-').map(Number);
-  return new Date(y, m - 1, d);
-}
-  
 function recordStudyDay() {
-  const today = new Date().toISOString().split('T')[0];
+  const today = todayStr();
   if (!dailyHistory.includes(today)) {
     dailyHistory.push(today);
     checkAchievements();
@@ -781,6 +794,11 @@ function changeTheme(theme) {
 // ─── TOGGLE ───────────────────────────────────────────
 async function toggle(id, val) {
   checked[id] = val;
+  if (val) {
+    completionDates[id] = todayStr();
+  } else {
+    delete completionDates[id];
+  }
   const lt = document.getElementById('lt-' + id);
   if (lt) lt.className = 'lesson-title' + (val ? ' done' : '');
   
@@ -836,7 +854,7 @@ function updateStats() {
   doneCount = all.filter(l => checked[l.id]).length;
   totalPct = all.length ? Math.round(doneCount / all.length * 100) : 0;
   
-  const today = new Date().toISOString().split('T')[0];
+  const today = todayStr();
   todayCount = dailyHistory.filter(d => d === today).length;
   
   document.getElementById('stat-done').textContent = doneCount;
@@ -995,15 +1013,45 @@ function resetQuiz() {
 }
 
 // ─── GRÁFICO ──────────────────────────────────────────
+// Reescrito para usar as datas REAIS de conclusão (completionDates)
+// em vez de projetar o progresso atual sobre 6 semanas fixas.
 function renderGraph() {
   const el = document.getElementById('tab-graph');
-  
-  const weeks = ['Semana 1', 'Semana 2', 'Semana 3', 'Semana 4', 'Semana 5', 'Semana 6'];
-  const progressData = [];
-  for (let i = 0; i < weeks.length; i++) {
-    progressData.push(Math.min(totalPct, (i + 1) * (100 / weeks.length)));
+  const all = allLessons();
+  const totalLessons = all.length;
+  const dates = Object.values(completionDates).sort();
+
+  if (dates.length === 0) {
+    el.innerHTML = `
+      <div class="graph-container">
+        <div class="graph-title">📊 Evolução do Progresso</div>
+        <p style="color:var(--color-text-secondary); text-align:center; padding: 30px 10px;">
+          Complete lições para começar a ver seu progresso ao longo do tempo aqui! 📈
+        </p>
+      </div>
+    `;
+    return;
   }
-  const targetData = weeks.map((_, i) => Math.min(100, (i + 1) * (100 / weeks.length)));
+
+  const firstDate = parseLocalDate(dates[0]);
+  firstDate.setHours(0, 0, 0, 0);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const msDay = 24 * 60 * 60 * 1000;
+  const msWeek = 7 * msDay;
+  const totalWeeks = Math.max(1, Math.ceil(((today - firstDate) / msDay + 1) / 7));
+
+  const weeks = [];
+  const progressData = [];
+  for (let w = 0; w < totalWeeks; w++) {
+    const weekEndExclusive = new Date(firstDate.getTime() + (w + 1) * msWeek);
+    const doneByWeekEnd = dates.filter(d => parseLocalDate(d) < weekEndExclusive).length;
+    progressData.push(totalLessons ? Math.round((doneByWeekEnd / totalLessons) * 100) : 0);
+    weeks.push('Sem ' + (w + 1));
+  }
+  // Ritmo ideal: linha de referência indo a 100% na última semana calculada
+  const targetData = weeks.map((_, i) => Math.min(100, Math.round((i + 1) * (100 / totalWeeks))));
   
   el.innerHTML = `
     <div class="graph-container">
@@ -1049,7 +1097,7 @@ function renderGraph() {
       
       ctx.beginPath();
       data.forEach((val, i) => {
-        const x = startX + (chartWidth * i / (data.length - 1));
+        const x = startX + (chartWidth * i / Math.max(1, data.length - 1));
         const y = startY + chartHeight - (chartHeight * val / 100);
         if (i === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
@@ -1057,7 +1105,7 @@ function renderGraph() {
       ctx.stroke();
       
       data.forEach((val, i) => {
-        const x = startX + (chartWidth * i / (data.length - 1));
+        const x = startX + (chartWidth * i / Math.max(1, data.length - 1));
         const y = startY + chartHeight - (chartHeight * val / 100);
         ctx.fillStyle = color;
         ctx.beginPath();
@@ -1072,7 +1120,7 @@ function renderGraph() {
     ctx.fillStyle = '#6b7280';
     ctx.font = '11px system-ui';
     weeks.forEach((week, i) => {
-      const x = startX + (chartWidth * i / (weeks.length - 1));
+      const x = startX + (chartWidth * i / Math.max(1, weeks.length - 1));
       ctx.fillText(week, x - 20, startY + chartHeight + 20);
     });
   }, 100);
@@ -1179,8 +1227,9 @@ function getCoachMessage() {
   }
   
   const weekAgo = new Date();
+  weekAgo.setHours(0, 0, 0, 0);
   weekAgo.setDate(weekAgo.getDate() - 7);
-  const thisWeek = dailyHistory.filter(d => new Date(d) >= weekAgo).length;
+  const thisWeek = dailyHistory.filter(d => parseLocalDate(d) >= weekAgo).length;
   
   let ritmo;
   if (thisWeek <= 2) ritmo = 'lento';
@@ -1207,7 +1256,7 @@ function renderCoach() {
   const done = all.filter(l => checked[l.id]).length;
   const pct = all.length ? Math.round(done / all.length * 100) : 0;
   const streak = getStreak();
-  const today = new Date().toISOString().split('T')[0];
+  const today = todayStr();
   const todayDone = dailyHistory.filter(d => d === today).length;
   
   let html = `
@@ -1454,6 +1503,7 @@ function copiarJSON() {
 async function resetAll() {
   if (!confirm('Tem certeza? Todo o progresso será apagado.')) return;
   checked = {};
+  completionDates = {};
   quizScore = 0;
   quizCurrent = 0;
   quizAnswered = [];
